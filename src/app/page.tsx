@@ -9,7 +9,9 @@ import {
   Mail,
   Menu,
   MessageCircle,
+  Moon,
   Sparkles,
+  Sun,
   X,
   Briefcase,
   Layout,
@@ -46,7 +48,32 @@ export default function HomePage() {
   const [activeImageIdx, setActiveImageIdx] = useState<number>(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [isDark, setIsDark] = useState<boolean>(true);
   const sliderRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    const initialDark = saved ? saved === "dark" : media.matches;
+    setIsDark(initialDark);
+    document.documentElement.classList.toggle("dark", initialDark);
+
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!localStorage.getItem("theme")) {
+        setIsDark(e.matches);
+        document.documentElement.classList.toggle("dark", e.matches);
+      }
+    };
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+  };
 
   useEffect(() => {
     const els = document.querySelectorAll("[data-reveal]");
@@ -108,7 +135,7 @@ export default function HomePage() {
   const skillIcons = [PenTool, Layers, Sparkles, Layout];
 
   return (
-    <div className="min-h-screen bg-[#050914] text-slate-100 relative bg-grid-pattern">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#050914] dark:text-slate-100 relative bg-grid-pattern transition-colors duration-300">
       {/* Ambient Background Glow */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[780px] rounded-full bg-blue-600/15 blur-[130px]" />
@@ -116,15 +143,15 @@ export default function HomePage() {
       </div>
 
       {/* Navbar */}
-      <header className="sticky top-0 z-40 pt-4 pb-2 px-4 sm:px-6 bg-gradient-to-b from-[#050914] via-[#050914]/85 to-transparent">
-        <div className="relative mx-auto flex max-w-5xl items-center justify-between rounded-full border border-white/[0.1] bg-[#0A1020]/85 px-5 py-3 backdrop-blur-xl shadow-xl shadow-black/30">
+      <header className="sticky top-0 z-40 pt-4 pb-2 px-4 sm:px-6 bg-gradient-to-b from-slate-50 via-slate-50/85 dark:from-[#050914] dark:via-[#050914]/85 to-transparent">
+        <div className="glass-card relative mx-auto flex max-w-5xl items-center justify-between rounded-full px-5 py-3">
           <a
             href="#"
             aria-label="EF Portfolio Home"
             className="group flex items-center"
           >
             <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#5B9CF6] via-[#78B2FA] to-[#38BDF8] p-[1.5px] shadow-md shadow-sky-400/25 transition group-hover:scale-105">
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-[#070D1D]">
+              <div className="flex h-full w-full items-center justify-center rounded-full bg-white dark:bg-[#070D1D]">
                 <svg
                   width="20"
                   height="20"
@@ -141,7 +168,7 @@ export default function HomePage() {
                   />
                   <path
                     d="M14 6.5H20M14 12H18.5M14 6.5V17.5"
-                    stroke="#F8FAFC"
+                    className="stroke-slate-900 dark:stroke-slate-50"
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -165,24 +192,31 @@ export default function HomePage() {
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300 absolute left-1/2 -translate-x-1/2">
-            <a href="#keahlian" className="hover:text-white transition">
+          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 absolute left-1/2 -translate-x-1/2">
+            <a href="#keahlian" className="hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition">
               Keahlian
             </a>
-            <a href="#portofolio" className="hover:text-white transition">
+            <a href="#portofolio" className="hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition">
               Portofolio
             </a>
-            <a href="#pengalaman" className="hover:text-white transition">
+            <a href="#pengalaman" className="hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition">
               Pengalaman
             </a>
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Light/Dark Mode"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/10 transition"
+            >
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
             <a
               href={PROFILE.whatsapp}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-4 py-2 text-xs font-semibold text-[#050914] shadow-md shadow-sky-400/20 hover:from-[#6DA8F8] hover:to-[#A8D0FF] transition"
+              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-4 py-2 text-xs font-semibold text-white dark:text-[#050914] hover:from-[#6DA8F8] hover:to-[#A8D0FF] transition"
             >
               Hubungi
             </a>
@@ -207,21 +241,21 @@ export default function HomePage() {
               <a
                 href="#keahlian"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-white/5 transition"
+                className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:bg-white/5 transition"
               >
                 Keahlian
               </a>
               <a
                 href="#portofolio"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-white/5 transition"
+                className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:bg-white/5 transition"
               >
                 Portofolio
               </a>
               <a
                 href="#pengalaman"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-white/5 transition"
+                className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:bg-white/5 transition"
               >
                 Pengalaman
               </a>
@@ -233,33 +267,33 @@ export default function HomePage() {
       <main className="relative z-10 overflow-x-clip">
         {/* Hero Section */}
         <section className="mx-auto flex min-h-[calc(100vh-84px)] max-w-5xl flex-col items-center justify-center px-4 sm:px-6 py-10 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-300 mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1.5 text-xs font-medium text-blue-700 dark:text-blue-300 mb-6 sm:mb-8">
             <span className="h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
             <span>UI/UX Designer • Available for Projects</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-normal text-white leading-[1.18]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-semibold tracking-normal text-slate-900 dark:text-white leading-[1.18]">
             {PROFILE.name}
             <span className="block mt-2 pb-2 bg-gradient-to-r from-blue-400 via-sky-300 to-blue-500 bg-clip-text text-transparent">
               UI/UX Design Portfolio
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg font-normal text-slate-400 leading-relaxed">
+          <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg font-normal text-slate-600 dark:text-slate-400 leading-relaxed">
             {PROFILE.bio}
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#portofolio"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-6 py-2.5 text-sm font-semibold text-[#050914] shadow-lg shadow-sky-400/20 hover:from-[#6DA8F8] hover:to-[#A8D0FF] transition"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-6 py-2.5 text-sm font-semibold text-white dark:text-[#050914] hover:from-[#6DA8F8] hover:to-[#A8D0FF] transition"
             >
               <span>Lihat Portofolio</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
               href="#pengalaman"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 transition"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/10 transition"
             >
               <Briefcase className="h-4 w-4" />
               <span>Lihat Pengalaman</span>
@@ -274,7 +308,7 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
               Keahlian Utama
             </p>
-            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-white">
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold text-slate-900 dark:text-white">
               Fokus Pada Pengalaman Pengguna
             </h2>
           </div>
@@ -290,17 +324,17 @@ export default function HomePage() {
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-400 mb-3">
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-semibold text-white">
+                  <h3 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-white">
                     {skill.title}
                   </h3>
-                  <p className="mt-1.5 text-xs sm:text-sm font-normal text-slate-400 leading-relaxed">
+                  <p className="mt-1.5 text-xs sm:text-sm font-normal text-slate-600 dark:text-slate-400 leading-relaxed">
                     {skill.description}
                   </p>
                   <div className="mt-3.5 flex flex-wrap gap-1.5">
                     {skill.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-300"
+                        className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:text-slate-300"
                       >
                         {tool}
                       </span>
@@ -319,10 +353,10 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
               Karya Pilihan
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold text-white">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
               Portofolio UI/UX Design
             </h2>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               Geser atau klik kartu proyek untuk melihat detail dan galeri screen.
             </p>
           </div>
@@ -367,17 +401,17 @@ export default function HomePage() {
                   </div>
 
                   <div className="p-6 flex-1 flex flex-col">
-                    <div className="text-xs text-slate-400 mb-1">
+                    <div className="text-xs text-slate-600 dark:text-slate-400 mb-1">
                       {project.client} • {project.year}
                     </div>
-                    <h3 className="text-lg font-semibold text-white group-hover:text-blue-400 transition">
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white group-hover:text-blue-400 transition">
                       {project.title}
                     </h3>
-                    <p className="mt-2 text-sm font-normal text-slate-400 line-clamp-2 flex-1">
+                    <p className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400 line-clamp-2 flex-1">
                       {project.summary}
                     </p>
-                    <div className="mt-4 pt-4 border-t border-white/10">
-                      <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-4 py-2 text-xs font-semibold text-[#050914] shadow-md shadow-sky-400/20 group-hover:from-[#6DA8F8] group-hover:to-[#A8D0FF] transition">
+                    <div className="mt-4 pt-4 border-t border-slate-200 dark:border-white/10">
+                      <span className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-4 py-2 text-xs font-semibold text-white dark:text-[#050914] group-hover:from-[#6DA8F8] group-hover:to-[#A8D0FF] transition">
                         Lihat Detail <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -411,7 +445,7 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
               Rekam Jejak
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold text-white">
+            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold text-slate-900 dark:text-white">
               Pengalaman UI/UX Design
             </h2>
           </div>
@@ -428,7 +462,7 @@ export default function HomePage() {
                       <Briefcase className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="text-base font-semibold text-white">
+                      <h3 className="text-base font-semibold text-slate-900 dark:text-white">
                         {exp.role}
                       </h3>
                       <p className="text-sm font-medium text-blue-400">
@@ -436,11 +470,11 @@ export default function HomePage() {
                       </p>
                     </div>
                   </div>
-                  <span className="inline-block self-start sm:self-center rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
+                  <span className="inline-block self-start sm:self-center rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300">
                     {exp.period}
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-slate-400 leading-relaxed pl-0 sm:pl-13">
+                <p className="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-0 sm:pl-13">
                   {exp.description}
                 </p>
               </div>
@@ -453,10 +487,10 @@ export default function HomePage() {
           <div className="pointer-events-none absolute -right-20 top-1/2 -translate-y-1/2 h-44 w-44 sm:h-64 sm:w-64 rounded-full bg-sky-400/15 blur-[90px] sm:blur-[120px]" />
           <div className="glass-card rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border-blue-500/25">
             <div>
-              <h3 className="text-2xl font-semibold text-white">
+              <h3 className="text-2xl font-semibold text-slate-900 dark:text-white">
                 Siap Kolaborasi di Proyek UI/UX Anda
               </h3>
-              <p className="mt-2 text-sm font-normal text-slate-400">
+              <p className="mt-2 text-sm font-normal text-slate-600 dark:text-slate-400">
                 Mari diskusikan kebutuhan produk digital, redesign, atau design
                 system tim Anda.
               </p>
@@ -466,14 +500,14 @@ export default function HomePage() {
                 href={PROFILE.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-6 py-3 text-sm font-semibold text-[#050914] shadow-lg shadow-sky-400/20 hover:from-[#6DA8F8] hover:to-[#A8D0FF] transition"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5B9CF6] via-[#78B2FA] to-[#98C7FF] px-6 py-3 text-sm font-semibold text-white dark:text-[#050914] hover:from-[#6DA8F8] hover:to-[#A8D0FF] transition"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Chat WhatsApp</span>
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 hover:bg-white/10 transition"
+                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-white/15 dark:bg-slate-100 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10 transition"
               >
                 <Mail className="h-4 w-4" />
                 <span>Email</span>
@@ -484,7 +518,7 @@ export default function HomePage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 py-10 text-center text-xs text-slate-500">
+      <footer className="border-t border-slate-200 dark:border-white/10 py-10 text-center text-xs text-slate-500">
         <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>
             © {new Date().getFullYear()} {PROFILE.name} — UI/UX Designer.
@@ -506,7 +540,7 @@ export default function HomePage() {
             <button
               onClick={closeModal}
               aria-label="Tutup modal"
-              className="absolute top-5 right-5 rounded-lg border border-white/10 bg-white/5 p-2 text-slate-300 hover:bg-white/10 hover:text-white transition"
+              className="absolute top-5 right-5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 p-2 text-slate-700 dark:text-slate-300 hover:bg-white/10 hover:text-slate-900 dark:text-white transition"
             >
               <X className="h-5 w-5" />
             </button>
@@ -515,17 +549,17 @@ export default function HomePage() {
               <span className="inline-block rounded-md bg-blue-500/15 border border-blue-500/30 px-2.5 py-1 text-xs font-semibold text-blue-300">
                 {selectedProject.category}
               </span>
-              <h3 className="mt-3 text-2xl font-semibold text-white">
+              <h3 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">
                 {selectedProject.title}
               </h3>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {selectedProject.client} • {selectedProject.role} (
                 {selectedProject.year})
               </p>
             </div>
 
             {/* Active Preview Image */}
-            <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#050914] flex items-center justify-center max-h-[55vh] sm:max-h-[460px]">
+            <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-[#050914] flex items-center justify-center max-h-[55vh] sm:max-h-[460px]">
               <img
                 src={selectedProject.gallery[activeImageIdx]}
                 alt={`${selectedProject.title} preview ${activeImageIdx + 1}`}
@@ -543,7 +577,7 @@ export default function HomePage() {
                     className={`relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border transition ${
                       activeImageIdx === idx
                         ? "border-blue-500 ring-2 ring-blue-500/40"
-                        : "border-white/10 opacity-60 hover:opacity-100"
+                        : "border-slate-200 dark:border-white/10 opacity-60 hover:opacity-100"
                     }`}
                   >
                     <img
@@ -556,7 +590,7 @@ export default function HomePage() {
               </div>
             )}
 
-            <p className="mt-5 text-sm text-slate-300 leading-relaxed">
+            <p className="mt-5 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
               {selectedProject.summary}
             </p>
 
@@ -564,7 +598,7 @@ export default function HomePage() {
               {selectedProject.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300"
+                  className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300"
                 >
                   {tool}
                 </span>
