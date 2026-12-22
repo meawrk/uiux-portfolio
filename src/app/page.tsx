@@ -193,13 +193,13 @@ export default function HomePage() {
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 absolute left-1/2 -translate-x-1/2">
-            <a href="#keahlian" className="hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition">
+            <a href="#keahlian" className="hover:text-slate-900 dark:hover:text-white transition">
               Keahlian
             </a>
-            <a href="#portofolio" className="hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition">
+            <a href="#portofolio" className="hover:text-slate-900 dark:hover:text-white transition">
               Portofolio
             </a>
-            <a href="#pengalaman" className="hover:text-slate-900 dark:hover:text-slate-900 dark:text-white transition">
+            <a href="#pengalaman" className="hover:text-slate-900 dark:hover:text-white transition">
               Pengalaman
             </a>
           </nav>
@@ -223,7 +223,7 @@ export default function HomePage() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
-              className="md:hidden inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.05] p-2 text-slate-200 hover:bg-white/10 transition"
+              className="md:hidden inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-100 p-2 text-slate-700 hover:bg-slate-200 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/10 transition"
             >
               {mobileMenuOpen ? (
                 <X className="h-4 w-4" />
@@ -236,26 +236,26 @@ export default function HomePage() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden mx-auto mt-2 max-w-5xl rounded-2xl border border-white/[0.1] bg-[#0A1020]/95 p-4 backdrop-blur-xl shadow-xl">
-            <nav className="flex flex-col gap-3 text-sm font-medium text-slate-200">
+          <div className="glass-card md:hidden absolute left-4 right-4 sm:left-6 sm:right-6 top-full mt-1 mx-auto max-w-5xl rounded-2xl p-4 z-50">
+            <nav className="flex flex-col gap-2 text-sm font-medium text-slate-700 dark:text-slate-200">
               <a
                 href="#keahlian"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:bg-white/5 transition"
+                className="rounded-xl px-3 py-2 hover:bg-slate-200/60 dark:hover:bg-white/5 transition"
               >
                 Keahlian
               </a>
               <a
                 href="#portofolio"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:bg-white/5 transition"
+                className="rounded-xl px-3 py-2 hover:bg-slate-200/60 dark:hover:bg-white/5 transition"
               >
                 Portofolio
               </a>
               <a
                 href="#pengalaman"
                 onClick={() => setMobileMenuOpen(false)}
-                className="rounded-xl px-3 py-2 hover:bg-slate-100 dark:bg-white/5 transition"
+                className="rounded-xl px-3 py-2 hover:bg-slate-200/60 dark:hover:bg-white/5 transition"
               >
                 Pengalaman
               </a>
@@ -347,7 +347,7 @@ export default function HomePage() {
         </section>
 
         {/* Portfolio Showcase */}
-        <section id="portofolio" data-reveal className="relative scroll-mt-28 mx-auto max-w-6xl px-4 sm:px-6 py-12">
+        <section id="portofolio" data-reveal className="relative scroll-mt-24 mx-auto flex min-h-[calc(100vh-88px)] max-w-6xl flex-col justify-center px-4 sm:px-6 py-10">
           <div className="pointer-events-none absolute -right-24 top-1/3 h-56 w-56 sm:h-80 sm:w-80 md:h-96 md:w-96 rounded-full bg-sky-500/15 blur-[110px] sm:blur-[140px]" />
           <div className="text-center mb-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-blue-400">
@@ -366,7 +366,7 @@ export default function HomePage() {
             <button
               onClick={() => slideBy("left")}
               aria-label="Geser kiri"
-              className="absolute -left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0A1020]/90 text-slate-200 shadow-lg backdrop-blur-md hover:bg-white/10 transition"
+              className="absolute -left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-800 shadow-md backdrop-blur-md hover:bg-white dark:border-white/15 dark:bg-[#0A1020]/90 dark:text-slate-200 dark:hover:bg-[#111A30] transition"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -374,7 +374,7 @@ export default function HomePage() {
             <button
               onClick={() => slideBy("right")}
               aria-label="Geser kanan"
-              className="absolute -right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#0A1020]/90 text-slate-200 shadow-lg backdrop-blur-md hover:bg-white/10 transition"
+              className="absolute -right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/95 text-slate-800 shadow-md backdrop-blur-md hover:bg-white dark:border-white/15 dark:bg-[#0A1020]/90 dark:text-slate-200 dark:hover:bg-[#111A30] transition"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -431,7 +431,7 @@ export default function HomePage() {
                 className={`h-2.5 rounded-full transition-all ${
                   activeSlide === dot
                     ? "w-7 bg-[#78B2FA]"
-                    : "w-2.5 bg-white/20 hover:bg-white/40"
+                    : "w-2.5 bg-slate-300 hover:bg-slate-400 dark:bg-white/20 dark:hover:bg-white/40"
                 }`}
               />
             ))}
@@ -534,19 +534,19 @@ export default function HomePage() {
           onClick={closeModal}
         >
           <div
-            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/15 bg-[#0A1020] p-6 sm:p-8 shadow-2xl"
+            className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-200 bg-white dark:border-white/15 dark:bg-[#0A1020] p-6 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={closeModal}
               aria-label="Tutup modal"
-              className="absolute top-5 right-5 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 p-2 text-slate-700 dark:text-slate-300 hover:bg-white/10 hover:text-slate-900 dark:text-white transition"
+              className="absolute top-5 right-5 rounded-lg border border-slate-200 bg-slate-100 p-2 text-slate-700 hover:bg-slate-200 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white transition"
             >
               <X className="h-5 w-5" />
             </button>
 
             <div className="pr-10">
-              <span className="inline-block rounded-md bg-blue-500/15 border border-blue-500/30 px-2.5 py-1 text-xs font-semibold text-blue-300">
+              <span className="inline-block rounded-md bg-blue-500/10 border border-blue-500/25 px-2.5 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-500/15 dark:border-blue-500/30 dark:text-blue-300">
                 {selectedProject.category}
               </span>
               <h3 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-white">
@@ -559,7 +559,7 @@ export default function HomePage() {
             </div>
 
             {/* Active Preview Image */}
-            <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 dark:border-white/10 bg-[#050914] flex items-center justify-center max-h-[55vh] sm:max-h-[460px]">
+            <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-white/10 dark:bg-[#050914] flex items-center justify-center max-h-[55vh] sm:max-h-[460px]">
               <img
                 src={selectedProject.gallery[activeImageIdx]}
                 alt={`${selectedProject.title} preview ${activeImageIdx + 1}`}

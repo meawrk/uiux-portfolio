@@ -54,6 +54,13 @@ export const UIUX_SKILLS = [
 
 export const UIUX_EXPERIENCE = [
   {
+    role: "UI/UX Designer",
+    company: 'Proyek Pribadi "Bungkusin"',
+    period: "2026",
+    description:
+      "Merancang pengalaman pengguna (UX) dan antarmuka (UI) secara menyeluruh untuk platform digital Bungkusin, mulai dari landing page hingga alur berlangganan.",
+  },
+  {
     role: "UI/UX Designer (Purnawaktu)",
     company: "PT. Mitreka Solusi Indonesia",
     period: "Sep 2024 – Des 2026",
@@ -87,13 +94,6 @@ export const UIUX_EXPERIENCE = [
     period: "Sep 2023 – Des 2023",
     description:
       "Mendesain aplikasi web dan mobile mulai dari perencanaan pengalaman pengguna (UX), visual antarmuka (UI), hingga elemen desain produk teknologi.",
-  },
-  {
-    role: "UI/UX Designer (End-to-End)",
-    company: "EF Creative",
-    period: "Jun 2018 – Mar 2023",
-    description:
-      "Menangani proses kreatif secara end-to-end termasuk perencanaan konsep visual dan desain antarmuka pengguna (UI/UX) untuk berbagai proyek klien.",
   },
 ];
 
