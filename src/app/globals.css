@@ -1,0 +1,73 @@
+@import url("https://fonts.cdnfonts.com/css/product-sans");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050914;
+  color: #f8fafc;
+  letter-spacing: 0.015em;
+  overflow-x: hidden;
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(17, 26, 48, 0.78) 0%, rgba(10, 16, 32, 0.9) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+/* Liquid Glass Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 9, 20, 0.85);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(120, 178, 250, 0.45) 0%,
+    rgba(56, 189, 248, 0.22) 100%
+  );
+  border-radius: 9999px;
+  border: 2px solid rgba(5, 9, 20, 0.85);
+  box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(120, 178, 250, 0.75) 0%,
+    rgba(56, 189, 248, 0.45) 100%
+  );
+}
+
+/* Smooth Scroll Reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
