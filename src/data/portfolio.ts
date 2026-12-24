@@ -56,7 +56,7 @@ export const UIUX_EXPERIENCE = [
   {
     role: "UI/UX Designer",
     company: 'Proyek Pribadi "Bungkusin"',
-    period: "2026",
+    period: "Des 2026",
     description:
       "Merancang pengalaman pengguna (UX) dan antarmuka (UI) secara menyeluruh untuk platform digital Bungkusin, mulai dari landing page hingga alur berlangganan.",
   },
@@ -99,11 +99,53 @@ export const UIUX_EXPERIENCE = [
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: "bungkusin",
+    title: "Bungkusin Portal Langganan Aplikasi",
+    category: "Website",
+    client: "Proyek Pribadi",
+    year: "Des 2026",
+    summary:
+      "Perancangan UI/UX portal langganan premium untuk aplikasi produktivitas, AI, dan hiburan dalam satu platform dengan fokus pada kejelasan paket harga dan alur berlangganan.",
+    role: "UI/UX Designer",
+    tools: ["Figma", "Web UI", "Design System"],
+    thumbnail: "/projects/bungkusin/landing page.webp",
+    gallery: [
+      "/projects/bungkusin/landing page.webp",
+      "/projects/bungkusin/login.webp",
+      "/projects/bungkusin/register.webp",
+      "/projects/bungkusin/cms customer.webp",
+      "/projects/bungkusin/chatbot.webp",
+    ],
+  },
+  {
+    id: "taskflow-mobile",
+    title: "Taskflow Mobile",
+    category: "Mobile App",
+    client: "PT. Mitreka Solusi Indonesia (Internal)",
+    year: "Sep 2026",
+    summary:
+      "Perancangan UI/UX aplikasi mobile manajemen tugas internal Mitreka, mencakup alur onboarding, autentikasi, pembuatan & edit task, filtering, sorting, hingga profil pengguna.",
+    role: "UI/UX Designer",
+    tools: ["Figma", "Mobile UI", "Prototyping"],
+    thumbnail: "/projects/taskflow-mobile/home.webp",
+    gallery: [
+      "/projects/taskflow-mobile/splash screen.webp",
+      "/projects/taskflow-mobile/login.webp",
+      "/projects/taskflow-mobile/register.webp",
+      "/projects/taskflow-mobile/home.webp",
+      "/projects/taskflow-mobile/add task.webp",
+      "/projects/taskflow-mobile/edit task.webp",
+      "/projects/taskflow-mobile/filtering.webp",
+      "/projects/taskflow-mobile/sorting.webp",
+      "/projects/taskflow-mobile/profile.webp",
+    ],
+  },
+  {
     id: "asabri-mobile",
     title: "ASABRI Mobile App",
     category: "Mobile App",
     client: "PT ASABRI (Persero)",
-    year: "2024",
+    year: "Jan 2026",
     summary:
       "Redesain pengalaman mobile app untuk layanan peserta ASABRI, mencakup alur onboarding, autentikasi OTP, manajemen akun, hingga dashboard utama yang lebih modern dan ramah pengguna.",
     role: "UI/UX Designer",
@@ -127,7 +169,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "SIMPEL Komdigi (Mobile & Web)",
     category: "Mobile App",
     client: "Kementerian Komunikasi dan Digital",
-    year: "2024",
+    year: "Agu 2025",
     summary:
       "Perancangan antarmuka multi-platform (Mobile & Website) untuk sistem layanan publik Komdigi dengan fokus pada kemudahan navigasi dan kejelasan informasi.",
     role: "UI/UX Designer",
@@ -143,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Mitreka Design System",
     category: "Design System",
     client: "PT. Mitreka Solusi Indonesia",
-    year: "2024",
+    year: "Nov 2026",
     summary:
       "Penyusunan design system terpusat meliputi dokumentasi komponen, landing page showcase, dan panduan penerapan agar tim developer & designer bekerja lebih cepat dan konsisten.",
     role: "UI/UX Designer",
@@ -160,7 +202,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "CITS Design System",
     category: "Design System",
     client: "Enterprise Internal System",
-    year: "2024",
+    year: "Nov 2026",
     summary:
       "Pengembangan standar visual dan library komponen UI untuk ekosistem aplikasi CITS, lengkap dengan dokumentasi penggunaan dan contoh implementasi.",
     role: "UI/UX Designer",
@@ -177,7 +219,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Portal Satu Data BKPM",
     category: "Website",
     client: "Kementerian Investasi / BKPM",
-    year: "2024",
+    year: "Apr 2024",
     summary:
       "Desain landing page portal data investasi nasional yang menekankan keterbacaan data, pencarian cepat, dan tampilan profesional untuk pemangku kepentingan.",
     role: "UI/UX Designer",
@@ -190,7 +232,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Potensi Investasi Regional BKPM",
     category: "Website",
     client: "Kementerian Investasi / BKPM",
-    year: "2024",
+    year: "Okt 2026",
     summary:
       "Perancangan antarmuka website informasi potensi investasi daerah dan profil kawasan untuk memudahkan investor mengeksplorasi peluang di berbagai wilayah Indonesia.",
     role: "UI/UX Designer",
@@ -206,7 +248,7 @@ export const PROJECTS: ProjectItem[] = [
     title: "Inline ESDM Website",
     category: "Website",
     client: "Kementerian ESDM",
-    year: "2024",
+    year: "Agu 2025",
     summary:
       "Desain website layanan informasi sektor energi dan sumber daya mineral dengan struktur konten yang rapi dan mudah diakses.",
     role: "UI/UX Designer",
@@ -219,13 +261,29 @@ export const PROJECTS: ProjectItem[] = [
     title: "Graha Niaga Website",
     category: "Website",
     client: "PT. Grahaniaga Tatautama",
-    year: "2024",
+    year: "Mar 2024",
     summary:
       "Perancangan website company profile dan layanan properti/konstruksi yang modern, bersih, dan membangun kepercayaan klien.",
     role: "UI/UX Designer",
     tools: ["Figma", "Web UI", "Corporate Branding"],
     thumbnail: "/projects/graha-niaga/graha niaga.webp",
     gallery: ["/projects/graha-niaga/graha niaga.webp"],
+  },
+  {
+    id: "freigo-website",
+    title: "Freigo Website & CMS",
+    category: "Website",
+    client: "Freigo",
+    year: "Jan 2024",
+    summary:
+      "Perancangan antarmuka website dan sistem CMS untuk pengelolaan operasional logistik dan pengiriman secara efisien.",
+    role: "UI/UX Designer",
+    tools: ["Figma", "Web UI", "CMS Dashboard"],
+    thumbnail: "/projects/freigo-website/cms.webp",
+    gallery: [
+      "/projects/freigo-website/cms.webp",
+      "/projects/freigo-website/login.webp",
+    ],
   },
 ];
 

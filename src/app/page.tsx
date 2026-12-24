@@ -27,14 +27,17 @@ import {
 } from "@/data/portfolio";
 
 const PROJECT_ORDER = [
+  "bungkusin",
+  "mitreka-design-system",
+  "cits-design-system",
+  "pir-bkpm",
+  "taskflow-mobile",
   "asabri-mobile",
   "simpel-komdigi",
   "inline-esdm",
-  "pir-bkpm",
   "psd-bkpm",
-  "mitreka-design-system",
-  "cits-design-system",
   "graha-niaga",
+  "freigo-website",
 ];
 
 const ORDERED_PROJECTS = [...PROJECTS].sort(
@@ -107,16 +110,14 @@ export default function HomePage() {
     const maxScroll = scrollWidth - clientWidth;
     if (maxScroll <= 0) return;
     const progress = scrollLeft / maxScroll;
-    if (progress < 0.33) setActiveSlide(0);
-    else if (progress < 0.75) setActiveSlide(1);
-    else setActiveSlide(2);
+    setActiveSlide(Math.min(4, Math.max(0, Math.round(progress * 4))));
   };
 
   const goToSlide = (idx: number) => {
     if (!sliderRef.current) return;
     const maxScroll = sliderRef.current.scrollWidth - sliderRef.current.clientWidth;
     sliderRef.current.scrollTo({
-      left: (maxScroll * idx) / 2,
+      left: (maxScroll * idx) / 4,
       behavior: "smooth",
     });
     setActiveSlide(idx);
@@ -421,13 +422,13 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 3-Dot Pagination */}
+          {/* 5-Dot Pagination */}
           <div className="mt-6 flex items-center justify-center gap-2">
-            {[0, 1, 2].map((dot) => (
+            {[0, 1, 2, 3, 4].map((dot) => (
               <button
                 key={dot}
                 onClick={() => goToSlide(dot)}
-                aria-label={`Halaman ${dot + 1}`}
+                aria-label={`Slide ${dot + 1}`}
                 className={`h-2.5 rounded-full transition-all ${
                   activeSlide === dot
                     ? "w-7 bg-[#78B2FA]"
